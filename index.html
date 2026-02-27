@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Master: Multiplication Challenge</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <!-- Screen 1: Welcome -->
+        <section id="welcome-screen" class="screen active">
+            <div class="logo-area">
+                <div class="icon">🎓</div>
+                <h1>Matematik Ustası</h1>
+            </div>
+            <p class="subtitle">Çarpım Tablosu Pratiği</p>
+
+            <div class="onboarding-action">
+                <button id="btn-start" class="btn btn-massive">BAŞLA</button>
+                <div class="input-wrapper">
+                    <input type="text" id="student-name" class="name-input" placeholder="Adını yaz..."
+                        autocomplete="off">
+                    <div id="name-error" class="error-msg"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 2: Quiz -->
+        <section id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <div class="stat-box top-left-info">
+                    <span class="label">Öğrenci: <span id="student-display" class="value"></span></span>
+                </div>
+                <div class="stats-right">
+                    <div class="stat-box time-box">
+                        <span class="label">Kalan Süre</span>
+                        <span class="value" id="global-timer-display">08:00</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="label">Puan</span>
+                        <span class="value" id="score-display">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="label">Soru</span>
+                        <span class="value" id="q-counter">1/60</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="streak-banner" id="streak-banner">
+                <span id="multiplier-display"></span>
+            </div>
+
+            <div class="question-container">
+                <div class="equation" id="equation">3 × 4 = ?</div>
+            </div>
+
+            <!-- Multiple Choice -->
+            <div class="options-grid" id="options-grid">
+                <!-- Buttons injected by JS -->
+            </div>
+
+            <!-- Short Answer (hidden by default) -->
+            <div class="short-answer-container" id="short-answer-container" style="display: none;">
+                <input type="number" id="short-answer-input" class="name-input answer-input" placeholder="Cevabı yaz..."
+                    autocomplete="off">
+                <button id="btn-submit-answer" class="btn btn-primary" style="margin-top: 1rem;">Cevapla</button>
+            </div>
+
+            <div class="feedback-msg" id="feedback-msg"></div>
+
+            <div class="skip-action" style="margin-top: 1rem;">
+                <button id="btn-skip" class="btn btn-secondary"
+                    style="padding: 0.75rem 2rem; font-size: 1rem; max-width: 200px;">GEÇ</button>
+            </div>
+        </section>
+
+        <!-- Screen 3: Result -->
+        <section id="result-screen" class="screen">
+            <div id="report-capture"
+                style="width: 100%; padding: 1rem; background: var(--card-bg); border-radius: 1rem;">
+                <div class="result-header">
+                    <h2>Harika iş çıkardın <span id="final-student-name"></span>!</h2>
+                </div>
+
+                <div class="final-score-box">
+                    <span class="label">Toplam Puan</span>
+                    <span class="big-score" id="final-score">0</span>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="label">Doğru Sayısı</span>
+                        <span class="value" id="final-correct">0/60</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">En Uzun Seri</span>
+                        <span class="value" id="final-streak">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">Toplam Süre</span>
+                        <span class="value" id="final-time">00:00</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">Ortalama Süre / Soru</span>
+                        <span class="value" id="final-avg-time">0.0s</span>
+                        <div style="margin-top:0.5rem; font-size:1rem; font-weight:700; color:var(--accent-orange);"
+                            id="speed-label">Dengeli</div>
+                    </div>
+                </div>
+
+                <div id="motivational-message" class="motivational-box"></div>
+            </div>
+
+            <div class="action-buttons"
+                style="display: flex; gap: 1rem; margin-top: 2rem; width: 100%; justify-content: center;">
+                <button id="btn-share" class="btn btn-secondary" style="margin-top: 0;">📸 Resim Çek</button>
+                <button id="btn-restart" class="btn btn-primary" style="margin-top: 0;">Tekrar Oyna</button>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
